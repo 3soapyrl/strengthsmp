@@ -1,0 +1,43 @@
+name: StrengthSMP
+version: '${project.version}'
+main: com.strengthsmp.StrengthSMP
+api-version: '26.1'
+description: Strength SMP — kill for +1 strength, die for -1. Withdraw strength as tokens!
+author: YourName
+
+commands:
+  strength:
+    description: View your or another player's strength.
+    usage: /strength [player]
+    permission: strengthsmp.use
+
+  setstrength:
+    description: Set a player's strength (admin).
+    usage: /setstrength <player> <amount>
+    permission: strengthsmp.admin
+
+  strengthreload:
+    description: Reload the plugin config.
+    usage: /strengthreload
+    permission: strengthsmp.admin
+
+  strengthtop:
+    description: View the strength leaderboard.
+    usage: /strengthtop
+    permission: strengthsmp.use
+
+  withdraw:
+    description: Withdraw strength as a physical token item.
+    usage: /withdraw strength <amount>
+    permission: strengthsmp.use
+
+permissions:
+  strengthsmp.use:
+    description: Basic player commands.
+    default: true
+  strengthsmp.admin:
+    description: Admin commands (setstrength, reload).
+    default: op
+  strengthsmp.bypass.antifarm:
+    description: Bypass the anti-farming cooldown.
+    default: op

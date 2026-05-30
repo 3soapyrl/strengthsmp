@@ -1,0 +1,93 @@
+# ============================================================
+#   StrengthSMP Configuration  |  Paper 26.1.2
+# ============================================================
+
+# Hard strength cap — players CANNOT exceed these.
+# +5 maximum, -5 minimum (going below -5 triggers a ban).
+max-strength: 5
+min-strength: -5
+
+# Starting strength for brand-new players.
+starting-strength: 0
+
+# Strength gained per player kill.
+strength-per-kill: 1
+
+# Strength lost when killed BY a player.
+strength-lost-on-pvp-death: 1
+
+# ---------------------------------------------------------------
+# Environmental deaths (mobs, fall damage, lava, drowning, etc.)
+# The killer gets NO strength, but the dead player's lost strength
+# is spawned as a physical Strength Token on the ground.
+# ---------------------------------------------------------------
+env-death:
+  enabled: true
+  # How much strength is dropped as tokens on an environmental death.
+  strength-dropped: 1
+
+# ---------------------------------------------------------------
+# Ban when a player's strength goes below min-strength (-5).
+# ---------------------------------------------------------------
+ban-on-negative-limit:
+  enabled: true
+  message: "You have been permanently banned from StrengthSMP.\nYour strength dropped below the minimum limit."
+
+# ---------------------------------------------------------------
+# Anti-Farming  —  prevents kill-farming the same player.
+# ---------------------------------------------------------------
+anti-farming:
+  enabled: true
+  # Seconds before you can gain strength from killing the same player again.
+  cooldown-seconds: 300
+
+# ---------------------------------------------------------------
+# Strength Token  —  crafted or withdrawn; right-click to consume.
+# ---------------------------------------------------------------
+strength-token:
+  # Amount of strength gained when a token is consumed.
+  strength-per-token: 1
+  # Crafting recipe (3x3). Use Bukkit Material names.
+  recipe:
+    shape:
+      - "ABA"
+      - "BCB"
+      - "ABA"
+    ingredients:
+      A: DIAMOND
+      B: BLAZE_POWDER
+      C: NETHER_STAR
+
+# ---------------------------------------------------------------
+# Messages  (supports & colour codes)
+# ---------------------------------------------------------------
+messages:
+  prefix: "&8[&c&lStrengthSMP&8] &r"
+  kill:            "&aYou killed &e{victim}&a! Strength: &c{old} &7→ &a{new}"
+  death-pvp:       "&cYou were killed by &e{killer}&c! Strength: &a{old} &7→ &c{new}"
+  death-env:       "&cYou died! &7Strength &c{dropped} &7dropped as a token."
+  death-env-none:  "&cYou died! &7No strength to drop."
+  token-pickup:    "&aYou picked up a Strength Token! Right-click to use it."
+  token-used:      "&aStrength Token consumed! Strength: &c{old} &7→ &a{new}"
+  token-at-max:    "&cYou are at max strength (+5)! Token returned."
+  anti-farm:       "&cYou must wait before gaining strength from &e{victim}&c again."
+  withdraw-usage:  "&cUsage: /withdraw strength <amount>"
+  withdraw-done:   "&aWithdrawn &6{amount}&a strength token(s). Strength: &c{old} &7→ &a{new}"
+  withdraw-too-much: "&cYou don't have enough strength to withdraw &6{amount}&c."
+  withdraw-min:    "&cWithdraw amount must be at least 1."
+  no-permission:   "&cYou don't have permission."
+  player-not-found: "&cPlayer not found."
+  strength-set:    "&aSet &e{player}&a's strength to &6{amount}&a."
+  config-reloaded: "&aConfig reloaded."
+  top-header:      "&8&m------&r &6&lStrength Leaderboard &8&m------"
+  top-entry:       " &7{rank}. &e{player} &8— &c{strength} strength"
+  top-footer:      "&8&m----------------------------"
+
+# ---------------------------------------------------------------
+# Scoreboard sidebar
+# ---------------------------------------------------------------
+scoreboard:
+  enabled: true
+  title: "&c&lStrength SMP"
+  # Refresh every N ticks (20 = 1 second)
+  update-ticks: 20
